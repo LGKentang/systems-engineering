@@ -2,9 +2,9 @@ package main
 
 import (
 	"errors"
+	web "example/hello/web"
 	"fmt"
 	"os"
-	web "example/hello/web"
 )
 
 func main() {
@@ -26,21 +26,17 @@ func main() {
 	if length > 1 {
 		fmt.Printf("the first argument is %s\n", os.Args[1])
 
+		var res, err = web.Fetch(os.Args[1])
 
-		var res, err = web.Fetch(os.Args[1]);
-	
-		if err != nil{
+		if err != nil {
 			fmt.Println(err.Error())
-		} else
-		{
-			fmt.Printf("Result: %s %d\n", res.Status, res.StatusCode);
+			os.Exit(1)
+		} else {
+			defer res.Body.Close()
+			fmt.Printf("Result: %s %d\n", res.Status, res.StatusCode)
 		}
+
 	}
 
-
-
-
-	
 	// fmt.Println(os.Args[0]) // first args
-
 }
